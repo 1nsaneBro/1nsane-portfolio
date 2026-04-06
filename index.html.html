@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio 1nsane</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .back-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -100;
+            object-fit: cover;
+            opacity: 0.4;
+        }
+
+        .entry-blur {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Изменено: прижато к верху */
+            padding-top: 10vh; /* Отступ сверху для заголовка */
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            cursor: pointer;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+        }
+
+        .entry-blur.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .entry-content h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .entry-content p {
+            opacity: 0.6;
+            margin-top: 10px;
+        }
+
+        .top-nav button {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            padding: 5px 10px;
+        }
+
+        .top-nav button:hover {
+            color: rgba(255, 255, 255, 1);
+        }
+
+        .icon-btn {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            transition: background 0.2s ease;
+            background: transparent;
+            border: none;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .icon-btn i {
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .icon-btn-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 12px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+
+        .status {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1rem;
+            color: #d0d8ff;
+            margin-top: 15px;
+        }
+
+        .status span:last-child {
+            font-size: 0.9rem;
+            color: #a9b9ff;
+            margin-left: 10px;
+        }
+
+        .project-compact {
+            width: fit-content !important;
+            min-width: 280px;
+            padding-right: 40px !important;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .footer-minimal {
+            margin-top: 40px;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-brand {
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div id="entry-overlay" class="entry-blur">
+        <div class="entry-content">
+            <h1>Открыть портфолио</h1>
+            <p>Кликните, чтобы открыть портфолио</p>
+        </div>
+    </div>
+
+    <video loop playsinline class="back-video" id="bgVideo" muted>
+        <source src="video/video edit.mp4" type="video/mp4">
+    </video>
+
+    <div class="modal active" id="modal">
+        <div class="modal-content">
+            <div class="header-icons">
+                <span class="icon-btn-count">
+                    <svg width="17" height="17" viewBox="0 0 24 24" class="icon-svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span id="viewCount">171</span>
+                </span>
+                
+                <button id="muteBtn" class="icon-btn" title="Громкость" aria-label="Volume">
+                    <svg id="musicIcon" class="icon-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <path id="speaker" d="M3 9v6h4l5 5V4L7 9H3z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <path id="wave1" d="M16.5 8.5s1 1 1 3.5-1 3.5-1 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                        <path id="wave2" d="M18.5 6.5s2.5 2.5 2.5 5.5-2.5 5.5-2.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                </button>
+                <button id="pauseBtn" class="icon-btn" title="Пауза/Воспроизведение" aria-label="Pause/Play">
+                    <svg id="videoIcon" class="icon-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <path id="pausePath" d="M6 4h4v16H6zM14 4h4v16h-4z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="top-nav">
+                <button id="btnAboutTop">Обо мне</button>
+                <button id="btnProjectsTop">Проекты</button>
+                <button id="btnSkillsTop">Навыки</button>
+                <button id="btnContactsTop">Контакты</button>
+            </div>
+
+            <div class="avatar-circle">
+                <img src="images/avatar.png" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+            </div>
+            <h1>1nsane <span class="badge">DEVELOPER</span></h1>
+            <p>Beginner developer</p>
+            <div class="status">Статус ● Доступен <span>Обычно отвечаю в течение 1-6 часов</span></div>
+            
+            <div id="skills-section" class="skills-grid">
+                <button>Node.js (Junior-Senior)</button>
+                <button>JavaScript/TypeScript</button>
+                <button>Express / REST API</button>
+                <button>MongoDB</button>
+                <button>PHP</button>
+                <button>C# / C++</button>
+                <button>Python</button>
+                <button>Lua</button>
+                <button>HTML</button>
+                <button>Discord интеграции</button>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-box active-lift">
+                    <div class="info-header">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <h3>Security</h3>
+                    </div>
+                    <p>Антиспам, аудит, защита</p>
+                </div>
+                <div class="info-box active-lift">
+                    <div class="info-header">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                            <line x1="6" y1="6" x2="6" y2="6"/>
+                            <line x1="6" y1="18" x2="6" y2="18"/>
+                        </svg>
+                        <h3>Backend</h3>
+                    </div>
+                    <p>API, очереди, интеграции</p>
+                </div>
+                <div class="info-box active-lift">
+                    <div class="info-header">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="3" y1="9" x2="21" y2="9"/>
+                            <line x1="9" y1="21" x2="9" y2="9"/>
+                        </svg>
+                        <h3>Dashboard</h3>
+                    </div>
+                    <p>Панели, личные кабинеты</p>
+                </div>
+                <div class="info-box active-lift">
+                    <div class="info-header">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                        </svg>
+                        <h3>MongoDB</h3>
+                    </div>
+                    <p>Хранилища, индексы, TTL</p>
+                </div>
+            </div>
+            
+            <div class="section-container" id="about-section">
+                <h3 class="section-title"><i class="fa-solid fa-circle-info"></i> Обо мне</h3>
+                <div class="about-grid">
+                    <div class="info-box big-card">
+                        <h3><i class="fa-solid fa-user-robot"></i> Коротко</h3>
+                        <p>Я делаю серверные приложения и веб-панели на Node.js. По Node.js уровень от уверенного Junior до близкого к Senior (зависит от задачи). В стеке - JavaScript/TypeScript, REST API, базы данных и интеграции.</p>
+                    </div>
+                    <div class="info-box big-card">
+                        <h3><i class="fa-solid fa-rocket"></i> Опыт</h3>
+                        <p>Делал проекты разного масштаба - лендинги и личные страницы, админ-панели, backend-сервисы, Discord-интеграции и автоматизацию процессов.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container" id="projects-section">
+                <h3 class="section-title"><i class="fa-solid fa-folder-open"></i> Проекты</h3>
+                <div class="info-box big-card project-main-card project-compact">
+                    <div style="display: flex; justify-content: flex-start; align-items: flex-start;">
+                        <div>
+                            <h3 style="margin: 0;">Developer portfolio</h3>
+                            <p style="margin: 5px 0 10px 0; opacity: 0.7;">Страница /developer</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <span class="project-tag">EJS</span>
+                        <span class="project-tag">CSS</span>
+                        <span class="project-tag">Vanilla JS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contact-section" class="section-container">
+                <h3 class="section-title"><i class="fa-solid fa-address-book"></i> Контакты</h3>
+                <div class="contact-buttons">
+                    <a href="#" class="contact-btn"><i class="fa-brands fa-discord"></i> Discord</a>
+                    <a href="#" class="contact-btn"><i class="fa-brands fa-telegram"></i> Telegram</a>
+                    <a href="#" class="contact-btn"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+            </div>
+
+            <footer class="footer-minimal">
+                <div class="copyright">© 2026 by 1nsane</div>
+                <div class="footer-brand">Phantom Sec</div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('bgVideo');
+        const muteBtn = document.getElementById('muteBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const entryOverlay = document.getElementById('entry-overlay');
+        const modal = document.getElementById('modal');
+
+        document.addEventListener('mousemove', (e) => {
+            if (!modal) return;
+            const { clientX, clientY } = e;
+            const { innerWidth, innerHeight } = window;
+            const xOffset = (clientX / innerWidth) - 0.5;
+            const yOffset = (clientY / innerHeight) - 0.5;
+            const maxRotation = 10;
+            const rotateX = (-yOffset * maxRotation).toFixed(2);
+            const rotateY = (xOffset * maxRotation).toFixed(2);
+            modal.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        document.addEventListener('mouseleave', () => {
+            modal.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+        });
+
+        function unlockSite() {
+            if (entryOverlay && !entryOverlay.classList.contains('hidden')) {
+                entryOverlay.classList.add('hidden');
+                
+                // ВКЛЮЧЕНИЕ ЗВУКА:
+                video.muted = false; 
+                
+                // Переключение иконки на "со звуком"
+                const wave1 = document.getElementById('wave1');
+                const wave2 = document.getElementById('wave2');
+                if (wave1) wave1.setAttribute('opacity', '1');
+                if (wave2) wave2.setAttribute('opacity', '1');
+
+                video.play().catch(err => console.log("Ошибка воспроизведения:", err));
+                
+                // Убираем слушатель клика
+                window.removeEventListener('click', unlockSite);
+            }
+        }
+
+        // Слушатель ТОЛЬКО для клика
+        window.addEventListener('click', unlockSite);
+
+        if (muteBtn) {
+            muteBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                video.muted = !video.muted;
+                const wave1 = document.getElementById('wave1');
+                const wave2 = document.getElementById('wave2');
+                if (video.muted) {
+                    if (wave1) wave1.setAttribute('opacity', '0');
+                    if (wave2) wave2.setAttribute('opacity', '0');
+                } else {
+                    if (wave1) wave1.setAttribute('opacity', '1');
+                    if (wave2) wave2.setAttribute('opacity', '1');
+                }
+            });
+        }
+
+        if (pauseBtn) {
+            pauseBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const videoIcon = document.getElementById('videoIcon');
+                if (video.paused) {
+                    video.play();
+                    if (videoIcon) videoIcon.innerHTML = '<path id="pausePath" d="M6 4h4v16H6zM14 4h4v16h-4z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+                } else {
+                    video.pause();
+                    if (videoIcon) videoIcon.innerHTML = '<path d="M8 5l11 7-11 7z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+                }
+            });
+        }
+
+        const aboutSection = document.getElementById('about-section');
+        const projectsSection = document.getElementById('projects-section');
+        const skillsSection = document.getElementById('skills-section');
+        const contactsSection = document.getElementById('contact-section');
+
+        const goTo = (el) => { if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+        const attachClick = (id, target) => {
+            const btn = document.getElementById(id);
+            if (btn) btn.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                e.stopPropagation(); 
+                goTo(target); 
+            });
+        };
+
+        attachClick('btnAboutTop', aboutSection);
+        attachClick('btnProjectsTop', projectsSection);
+        attachClick('btnSkillsTop', skillsSection);
+        attachClick('btnContactsTop', contactsSection);
+    </script>
+</body>
+</html>
